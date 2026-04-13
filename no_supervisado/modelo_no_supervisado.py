@@ -23,8 +23,23 @@ print("\nDatos con clusters:")
 print(data)
 
 # Graficar
-plt.scatter(data["hora"], data["tiempo_recorrido"], c=data["cluster"])
+plt.figure(figsize=(10,6))
+
+scatter = plt.scatter(
+    data["hora"],
+    data["tiempo_recorrido"],
+    c=data["cluster"]
+)
+
 plt.xlabel("Hora del día")
-plt.ylabel("Tiempo de recorrido")
-plt.title("Agrupación de viajes (K-Means)")
+plt.ylabel("Tiempo de recorrido (min)")
+plt.title("Agrupación de viajes usando K-Means")
+
+# Leyenda automática de clusters
+plt.legend(*scatter.legend_elements(), title="Clusters")
+
+# Cuadrícula para mejor lectura
+plt.grid(True)
+
 plt.show()
+
